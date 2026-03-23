@@ -1,0 +1,172 @@
+/* ════════════════════════════════════════════════════════
+   MANGA BEATS – Globales CSS
+   ════════════════════════════════════════════════════════ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink:    #0a0a0a;
+  --paper:  #f5f0e8;
+  --red:    #d9001b;
+  --yellow: #f7c948;
+  --blue:   #0057b7;
+  --white:  #ffffff;
+  --ctrl-h: 64px;
+}
+
+html, body {
+  width: 100%; height: 100%;
+  background: #111;
+  overflow: hidden;
+  font-family: 'Bangers', 'Impact', 'Arial Black', sans-serif;
+  color: var(--white);
+}
+
+/* ── DROPZONE ─────────────────────────────────────────── */
+#dropzone {
+  position: fixed; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--ink);
+  z-index: 100;
+  transition: opacity .4s;
+}
+#dropzone.fade-out { opacity: 0; pointer-events: none; }
+
+.dz-inner {
+  display: flex; flex-direction: column; align-items: center; gap: 18px;
+  padding: 40px 56px;
+  border: 4px solid var(--white);
+  background: rgba(255,255,255,.04);
+  box-shadow: 8px 8px 0 var(--red), inset 0 0 60px rgba(255,255,255,.03);
+}
+
+.manga-title {
+  display: flex; flex-direction: column; align-items: center; line-height: 1;
+}
+.t1 {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 2.2rem; letter-spacing: .3em; color: var(--yellow);
+  text-shadow: 3px 3px 0 var(--red);
+}
+.t2 {
+  font-size: 5rem; letter-spacing: .15em; color: var(--white);
+  text-shadow: 4px 4px 0 var(--red), 8px 8px 0 rgba(0,0,0,.4);
+}
+
+.dz-hint { font-size: 1rem; opacity: .6; letter-spacing: .08em; }
+
+.or-line {
+  width: 100%; text-align: center; position: relative;
+  font-size: .8rem; opacity: .4;
+}
+.or-line::before, .or-line::after {
+  content: '';
+  position: absolute; top: 50%; width: 38%;
+  height: 1px; background: rgba(255,255,255,.3);
+}
+.or-line::before { left: 0; }
+.or-line::after  { right: 0; }
+
+.btn-pick {
+  display: inline-block; cursor: pointer;
+  padding: 14px 36px;
+  background: var(--red);
+  color: var(--white);
+  font-family: 'Bangers', sans-serif;
+  font-size: 1.4rem; letter-spacing: .12em;
+  border: 3px solid var(--white);
+  box-shadow: 4px 4px 0 var(--yellow);
+  transition: transform .1s, box-shadow .1s;
+  user-select: none;
+}
+.btn-pick:hover  { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--yellow); }
+.btn-pick:active { transform: translate(2px,2px);  box-shadow: 2px 2px 0 var(--yellow); }
+
+#dropzone.drag-over .dz-inner {
+  border-color: var(--yellow);
+  box-shadow: 8px 8px 0 var(--yellow);
+}
+
+#audioFile { display: none; }
+
+/* ── PLAYER ───────────────────────────────────────────── */
+#player {
+  position: fixed; inset: 0;
+  display: flex; flex-direction: column;
+  background: var(--ink);
+}
+#player.hidden { display: none; }
+
+#comicCanvas {
+  flex: 1; width: 100%; display: block;
+  image-rendering: pixelated;
+}
+
+/* ── SONG INFO HUD ────────────────────────────────────── */
+#songInfo {
+  position: absolute; top: 12px; left: 16px;
+  pointer-events: none;
+  z-index: 10;
+}
+#songTitle {
+  font-size: 1.1rem; letter-spacing: .08em;
+  text-shadow: 2px 2px 0 var(--ink), 0 0 20px rgba(255,255,255,.3);
+  max-width: 60vw;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* ── CONTROLS ─────────────────────────────────────────── */
+#controls {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: var(--ctrl-h);
+  display: flex; align-items: center; gap: 12px;
+  padding: 0 16px;
+  background: linear-gradient(transparent, rgba(0,0,0,.85));
+  z-index: 10;
+}
+
+#btnPlay, #btnFullscreen {
+  flex-shrink: 0;
+  width: 40px; height: 40px;
+  background: rgba(255,255,255,.1);
+  border: 2px solid rgba(255,255,255,.5);
+  color: var(--white);
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background .15s;
+}
+#btnPlay:hover, #btnFullscreen:hover { background: rgba(255,255,255,.22); }
+
+#progressWrap {
+  flex: 1; height: 8px;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 4px;
+  position: relative; cursor: pointer;
+}
+#progressFill {
+  height: 100%; width: 0%;
+  background: var(--red);
+  border-radius: 4px;
+  transition: width .08s linear;
+}
+#progressKnob {
+  position: absolute; top: 50%;
+  width: 14px; height: 14px;
+  background: var(--white);
+  border: 2px solid var(--red);
+  border-radius: 50%;
+  transform: translate(-50%,-50%);
+  left: 0%;
+  pointer-events: none;
+  transition: left .08s linear;
+}
+
+#timeDisplay {
+  font-size: .85rem; letter-spacing: .06em;
+  min-width: 90px; text-align: right;
+  opacity: .8;
+}
+
+/* Fullscreen mode */
+:fullscreen #controls { padding-bottom: env(safe-area-inset-bottom, 0); }

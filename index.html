@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manga Beats – Anime Comic Music Video</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Noto+Sans+JP:wght@900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ── LADE-SCREEN ──────────────────────────────────────── -->
+  <div id="dropzone">
+    <div class="dz-inner">
+      <div class="manga-title">
+        <span class="t1">マンガ</span>
+        <span class="t2">BEATS</span>
+      </div>
+      <p class="dz-hint">MP3 / WAV / OGG hierher ziehen</p>
+      <div class="or-line"><span>oder</span></div>
+      <label class="btn-pick" for="audioFile">♪ DATEI AUSWÄHLEN</label>
+      <input type="file" id="audioFile" accept="audio/*">
+    </div>
+  </div>
+
+  <!-- ── PLAYER ───────────────────────────────────────────── -->
+  <div id="player" class="hidden">
+
+    <!-- Comic Canvas -->
+    <canvas id="comicCanvas"></canvas>
+
+    <!-- HUD oben links: Titelinfo -->
+    <div id="songInfo">
+      <div id="songTitle">♪</div>
+    </div>
+
+    <!-- Controls unten -->
+    <div id="controls">
+      <button id="btnPlay" title="Play / Pause">▶</button>
+      <div id="progressWrap">
+        <div id="progressFill"></div>
+        <div id="progressKnob"></div>
+      </div>
+      <span id="timeDisplay">0:00 / 0:00</span>
+      <button id="btnFullscreen" title="Vollbild">⛶</button>
+    </div>
+
+  </div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/comic.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
